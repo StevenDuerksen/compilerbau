@@ -1,18 +1,15 @@
 package de.compilerbau.main;
 
 import java.io.IOException;
-import java.io.InputStream;
 import java.net.URISyntaxException;
-import java.net.URL;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.List;
-import java.util.Scanner;
 
-import de.compilerbau.main.parser.CExpr;
-import de.compilerbau.main.parser.CParser;
-import de.compilerbau.main.token.CToken;
+import de.compilerbau.antlr.cpp.CppLexer;
+import de.compilerbau.antlr.cpp.CppParser;
+import de.compilerbau.main.old.CLexer;
+import de.compilerbau.main.old.parser.CExpr;
+import de.compilerbau.main.old.parser.CParser;
+import de.compilerbau.main.old.token.CToken;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.tree.ParseTree;
@@ -20,23 +17,35 @@ import org.antlr.v4.runtime.tree.ParseTree;
 public class Main {
   static void main(String... args) throws IOException, URISyntaxException {
 
-    while (true) {
-        String input = IO.readln("expr?> ");
-        if(input.equals("exit")) System.exit(0);
+      CInterpreterVar interpreter = new CInterpreterVar();
 
-        CLexer lexer = new CLexer(CharStreams.fromString(input));
-        List<CToken> tokens = lexer.scan();
+      while (true) {
+          String input = IO.readln("expr?> ");
+          if (input == null || input.equals("exit")) break;
 
-        CParser parser = new CParser();
-        CExpr ast = parser.parse(tokens);
+          CommonTokenStream tokens = new CommonTokenStream(
+              new CppLexer(CharStreams.fromString(input)));
 
-        IO.println(ast);
+          CppParser parser = new CppParser(tokens);
+          ParseTree tree = parser.cexpr();
 
-        CInterpreterExpr.InterpreterCintExpr interpreter = new CInterpreterExpr().new InterpreterCintExpr();
-        CInterpreterExpr.Value result = interpreter.eval(ast);
+          if (parser.getNumberOfSyntaxErrors() > 0) {
+              IO.println("Es Gibt ein Syntax error dou idot!");
+              continue;
+          }
 
-        IO.println(CInterpreterExpr.Value.asInt(result));
-    }
+          //IO.println(tree.toStringTree(parser));
+
+          CExpr ast = (CExpr) new AstBuilder().visit(tree);
+          //IO.println(ast);
+
+          // 4. Interpreter: AST -> Wert
+          try {
+              IO.println(CInterpreter.Value.asInt(interpreter.eval(ast)));
+          } catch (RuntimeException e) {
+              IO.println("Fehler: " + e.getMessage());           // z. B. Division durch 0
+          }
+      }
 
     //CommonTokenStream tokens = new CommonTokenStream(lexer);
     //HelloParser parser = new HelloParser(tokens);
@@ -60,3 +69,22 @@ public class Main {
     IO.println(txt);*/
   }
 }
+
+
+//    while (true) {
+//        String input = IO.readln("expr?> ");
+//        if(input.equals("exit")) System.exit(0);
+//
+//        CLexer lexer = new CLexer(CharStreams.fromString(input));
+//        List<CToken> tokens = lexer.scan();
+//
+//        CParser parser = new CParser();
+//        CExpr ast = parser.parse(tokens);
+//
+//        IO.println(ast);
+//
+//        CInterpreterExpr.InterpreterCintExpr interpreter = new CInterpreterExpr().new InterpreterCintExpr();
+//        CInterpreterExpr.Value result = interpreter.eval(ast);
+//
+//        IO.println(CInterpreterExpr.Value.asInt(result));
+//    }

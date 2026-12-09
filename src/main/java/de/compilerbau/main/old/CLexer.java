@@ -1,7 +1,7 @@
-package de.compilerbau.main;
+package de.compilerbau.main.old;
 
-import de.compilerbau.main.token.CToken;
-import de.compilerbau.main.token.CTokenKind;
+import de.compilerbau.main.old.token.CToken;
+import de.compilerbau.main.old.token.CTokenKind;
 import org.antlr.v4.runtime.CodePointCharStream;
 import org.antlr.v4.runtime.IntStream;
 import org.antlr.v4.runtime.misc.Interval;

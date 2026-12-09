@@ -1,4 +1,4 @@
-package de.compilerbau.main.token;
+package de.compilerbau.main.old.token;
 
 public record CToken(CTokenKind kind, String lexeme) {
 

@@ -1,7 +1,7 @@
-package de.compilerbau.main.parser;
+package de.compilerbau.main.old.parser;
 
-import de.compilerbau.main.token.CToken;
-import de.compilerbau.main.token.CTokenKind;
+import de.compilerbau.main.old.token.CToken;
+import de.compilerbau.main.old.token.CTokenKind;
 
 import java.util.Arrays;
 import java.util.List;

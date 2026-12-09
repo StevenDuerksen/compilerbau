@@ -1,4 +1,4 @@
-package de.compilerbau.main.parser;
+package de.compilerbau.main.old.parser;
 
 /**
 
@@ -16,4 +16,5 @@ public sealed interface CExpr {
     record DivCExpr(CExpr left, CExpr right) implements CExpr {}
     record NegCExpr(CExpr expr) implements CExpr {}
     record PosCExpr(CExpr expr) implements CExpr {}
+    record VarCExpr(String id) implements CExpr {}
 }
