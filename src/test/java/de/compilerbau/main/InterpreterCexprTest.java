@@ -3,11 +3,10 @@ package de.compilerbau.main;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import de.compilerbau.main.CExpr.AddCExpr;
-import de.compilerbau.main.CExpr.DivCExpr;
-import de.compilerbau.main.CExpr.MulCExpr;
-import de.compilerbau.main.CExpr.NegCExpr;
-import de.compilerbau.main.old.parser.CExpr.*;
+import de.compilerbau.main.old.parser.CExpr.AddCExpr;
+import de.compilerbau.main.old.parser.CExpr.DivCExpr;
+import de.compilerbau.main.old.parser.CExpr.MulCExpr;
+import de.compilerbau.main.old.parser.CExpr.NegCExpr;
 import org.junit.jupiter.api.Test;
 
 /** Blatt 04, Schritt 6: erbt alle C-Int-Tests und prüft sie zusätzlich mit CInterpreterExpr. */
