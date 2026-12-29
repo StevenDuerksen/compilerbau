@@ -11,9 +11,7 @@ public class CInterpreter {
         }
     }
 
-    public record IntVal(int v) implements Value {
-    }
-
+    public record IntVal(int v) implements Value {}
 
     public Value eval(CExpr expr) {
         return switch (expr) {

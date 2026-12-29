@@ -4,9 +4,9 @@ import de.compilerbau.main.Main;
 import org.junit.jupiter.api.Test;
 
 class MainTest {
-  @Test
-  void appHasAGreeting() {
-    Main classUnderTest = new Main();
-    assertNotNull(classUnderTest);
-  }
+    @Test
+    void appHasAGreeting() {
+        Main classUnderTest = new Main();
+        assertNotNull(classUnderTest);
+    }
 }

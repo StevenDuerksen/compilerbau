@@ -7,7 +7,7 @@ package de.compilerbau.antlr.cpp;
 
 // ---------- Startregeln: eine pro Sprachstufe (wie lexpr/lvar bei Lispy) ----------
 cexpr : eform EOF;
-cvar  : stmt* EOF ;
+cvar  : stmt* EOF;
 
 // ---------- Anweisungen (C-Var) ----------
 stmt      : exprStmt

@@ -55,8 +55,7 @@ idea {
 
 
 application {
-    // TODO: Define your main class here
-    mainClass = 'Main'
+    mainClass = 'de.compilerbau.main.Main'
 }
 
 
@@ -70,7 +69,7 @@ tasks.named('test') {
 
 spotless {
     java {
-        googleJavaFormat().reflowLongStrings()
+        googleJavaFormat().aosp().reflowLongStrings()
 
         target '**/*.java'
         targetExclude('build/generated-src/**')

@@ -2,15 +2,11 @@ package de.compilerbau.main;
 
 import de.compilerbau.main.old.parser.CExpr;
 
-import java.util.HashMap;
-import java.util.Map;
-
 public class CInterpreterExpr extends CInterpreter {
 
     @Override
     public CInterpreter.Value eval(CExpr expr) {
         return switch (expr) {
-
             case CExpr.MulCExpr(var l, var r) -> {
                 int a = Value.asInt(eval(l));
                 int b = Value.asInt(eval(r));

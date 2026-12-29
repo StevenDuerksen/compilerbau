@@ -2,13 +2,12 @@ package de.compilerbau.main.old;
 
 import de.compilerbau.main.old.token.CToken;
 import de.compilerbau.main.old.token.CTokenKind;
-import org.antlr.v4.runtime.CodePointCharStream;
-import org.antlr.v4.runtime.IntStream;
-import org.antlr.v4.runtime.misc.Interval;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.IntPredicate;
+import org.antlr.v4.runtime.CodePointCharStream;
+import org.antlr.v4.runtime.IntStream;
+import org.antlr.v4.runtime.misc.Interval;
 
 public class CLexer {
 
@@ -84,6 +83,4 @@ public class CLexer {
         }
         return stream.getText(Interval.of(start, stream.index() - 1));
     }
-
-
 }
