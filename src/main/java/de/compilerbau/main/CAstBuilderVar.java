@@ -1,13 +1,12 @@
 package de.compilerbau.main;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-
 import de.compilerbau.antlr.cpp.CppParser;
 import de.compilerbau.main.old.parser.CExpr;
 import de.compilerbau.main.old.parser.CStmt;
 import de.compilerbau.main.old.parser.CType;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
 public class CAstBuilderVar extends AstBuilder {
 
@@ -81,10 +80,9 @@ public class CAstBuilderVar extends AstBuilder {
         Object tmp = visit(ctx.eform());
 
         if (!(tmp instanceof CExpr)) {
-                throw new RuntimeException("Expression Expected");
+            throw new RuntimeException("Expression Expected");
         }
 
-        return new CStmt.AssignCStmt(target, (CExpr)tmp);
+        return new CStmt.AssignCStmt(target, (CExpr) tmp);
     }
-
 }

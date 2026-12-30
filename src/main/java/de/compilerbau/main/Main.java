@@ -1,13 +1,11 @@
 package de.compilerbau.main;
 
-import java.util.List;
-
-import org.antlr.v4.runtime.CharStreams;
-import org.antlr.v4.runtime.CommonTokenStream;
-
 import de.compilerbau.antlr.cpp.CppLexer;
 import de.compilerbau.antlr.cpp.CppParser;
 import de.compilerbau.main.old.parser.CStmt;
+import java.util.List;
+import org.antlr.v4.runtime.CharStreams;
+import org.antlr.v4.runtime.CommonTokenStream;
 
 public class Main {
 
@@ -20,8 +18,7 @@ public class Main {
 
             try {
                 // 1. Lexer
-                CppLexer lexer = new CppLexer(
-                        CharStreams.fromString(input));
+                CppLexer lexer = new CppLexer(CharStreams.fromString(input));
 
                 CommonTokenStream tokens = new CommonTokenStream(lexer);
 

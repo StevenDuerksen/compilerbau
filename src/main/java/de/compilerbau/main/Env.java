@@ -1,9 +1,8 @@
 package de.compilerbau.main;
 
+import de.compilerbau.main.CInterpreter.Value;
 import java.util.HashMap;
 import java.util.Map;
-
-import de.compilerbau.main.CInterpreter.Value;
 
 public record Env(Env parent, Map<String, Value> values) {
 

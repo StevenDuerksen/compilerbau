@@ -1,9 +1,8 @@
 package de.compilerbau.main;
 
-import java.util.List;
-
 import de.compilerbau.main.old.parser.CExpr;
 import de.compilerbau.main.old.parser.CStmt;
+import java.util.List;
 
 public class NameResolverCVar {
 
@@ -43,17 +42,29 @@ public class NameResolverCVar {
     }
 
     protected void resolve(CExpr expr) {
-    
+
         switch (expr) {
             case CExpr.CIntLiteral _ -> {}
 
-            case CExpr.AddCExpr(var l, var r) -> { resolve(l); resolve(r); }
+            case CExpr.AddCExpr(var l, var r) -> {
+                resolve(l);
+                resolve(r);
+            }
 
-            case CExpr.SubCExpr(var l, var r) -> { resolve(l); resolve(r); }
+            case CExpr.SubCExpr(var l, var r) -> {
+                resolve(l);
+                resolve(r);
+            }
 
-            case CExpr.MulCExpr(var l, var r) -> { resolve(l); resolve(r); }
+            case CExpr.MulCExpr(var l, var r) -> {
+                resolve(l);
+                resolve(r);
+            }
 
-            case CExpr.DivCExpr(var l, var r) -> { resolve(l); resolve(r); }
+            case CExpr.DivCExpr(var l, var r) -> {
+                resolve(l);
+                resolve(r);
+            }
 
             case CExpr.NegCExpr(var e) -> resolve(e);
 

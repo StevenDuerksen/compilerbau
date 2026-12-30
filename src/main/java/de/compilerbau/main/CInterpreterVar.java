@@ -1,9 +1,8 @@
 package de.compilerbau.main;
 
-import java.util.List;
-
 import de.compilerbau.main.old.parser.CExpr;
 import de.compilerbau.main.old.parser.CStmt;
+import java.util.List;
 
 public class CInterpreterVar extends CInterpreterExpr {
 
@@ -26,7 +25,7 @@ public class CInterpreterVar extends CInterpreterExpr {
     protected void exec(CStmt stmt) {
         switch (stmt) {
             case CStmt.ExprCStmt(var expr) -> {
-               last = eval(expr);
+                last = eval(expr);
             }
             case CStmt.VarDeclCStmt(var _, var name, var init) -> {
                 env.define(name, init.map(this::eval).orElse(new IntVal(0)));
@@ -40,16 +39,16 @@ public class CInterpreterVar extends CInterpreterExpr {
                     stmts.forEach(this::exec);
                 } finally {
                     env = env.parent();
-                }              
-            }  
+                }
+            }
         }
     }
 
     @Override
     public CInterpreter.Value eval(CExpr expr) {
         return switch (expr) {
-            case CExpr.VarCExpr(var id) -> env.get(id, sema.decls.get(expr).depth());  
-            
+            case CExpr.VarCExpr(var id) -> env.get(id, sema.decls.get(expr).depth());
+
             default -> super.eval(expr);
         };
     }

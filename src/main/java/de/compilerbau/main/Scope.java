@@ -1,9 +1,8 @@
 package de.compilerbau.main;
 
+import de.compilerbau.main.old.parser.CStmt;
 import java.util.HashMap;
 import java.util.Map;
-
-import de.compilerbau.main.old.parser.CStmt;
 
 public record Scope(Scope parent, Map<String, CStmt> symbols) {
 
