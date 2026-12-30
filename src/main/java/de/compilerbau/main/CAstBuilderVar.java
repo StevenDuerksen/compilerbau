@@ -1,12 +1,13 @@
 package de.compilerbau.main;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
 import de.compilerbau.antlr.cpp.CppParser;
 import de.compilerbau.main.old.parser.CExpr;
 import de.compilerbau.main.old.parser.CStmt;
 import de.compilerbau.main.old.parser.CType;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
 
 public class CAstBuilderVar extends AstBuilder {
 
@@ -45,12 +46,16 @@ public class CAstBuilderVar extends AstBuilder {
                             throw new RuntimeException("unexpected type: " + ctx.type().getText());
                 };
 
+        if (ctx.eform() == null) {
+            return new CStmt.VarDeclCStmt(type, name, Optional.empty());
+        }
+
         Object tmp = visit(ctx.eform());
 
         if (!(tmp instanceof CExpr)) {
             throw new RuntimeException("Expression Expected");
         }
-        Optional<CExpr> init = Optional.ofNullable((CExpr) tmp);
+        Optional<CExpr> init = Optional.of((CExpr) tmp);
 
         return new CStmt.VarDeclCStmt(type, name, init);
     }
@@ -68,4 +73,18 @@ public class CAstBuilderVar extends AstBuilder {
 
         return new CStmt.BlockCStmt(stmts);
     }
+
+    @Override
+    public CStmt visitAssignStmt(CppParser.AssignStmtContext ctx) {
+        String name = ctx.ID().getText();
+        CExpr.VarCExpr target = new CExpr.VarCExpr(name);
+        Object tmp = visit(ctx.eform());
+
+        if (!(tmp instanceof CStmt)) {
+                throw new RuntimeException("Expression Expected");
+        }
+
+        return new CStmt.AssignCStmt(target, (CExpr)tmp);
+    }
+
 }

@@ -13,11 +13,13 @@ cvar  : stmt* EOF;
 stmt      : exprStmt
           | varDecl
           | blockStmt
+          | assignStmt
           ;
 
 exprStmt  : eform ';' ;                    // x + 1;
 varDecl   : type ID ('=' eform)? ';' ;     // int x;   int x = 42;
 blockStmt : '{' stmt* '}' ;                // { ... }
+assignStmt: ID '=' eform ';' ;
 
 type      : 'int' ;
 
