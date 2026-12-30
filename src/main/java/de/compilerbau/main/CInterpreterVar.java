@@ -18,7 +18,7 @@ public class CInterpreterVar extends CInterpreterExpr {
         env = sema.globalEnv;
         last = new UnitVal();
 
-
+        stmts.forEach(this::exec);
 
         return last;
     }
