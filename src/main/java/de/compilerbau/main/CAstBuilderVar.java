@@ -80,7 +80,7 @@ public class CAstBuilderVar extends AstBuilder {
         CExpr.VarCExpr target = new CExpr.VarCExpr(name);
         Object tmp = visit(ctx.eform());
 
-        if (!(tmp instanceof CStmt)) {
+        if (!(tmp instanceof CExpr)) {
                 throw new RuntimeException("Expression Expected");
         }
 

@@ -23,7 +23,7 @@ public class NameResolverCVar {
     protected void resolve(CStmt stmt) {
         sema.symbols.put(stmt, scope);
         switch (stmt) {
-            case CStmt.VarDeclCStmt(var type, var name, var init) -> {
+            case CStmt.VarDeclCStmt(var _, var name, var init) -> {
                 init.ifPresent(this::resolve);
                 scope.bind(name, stmt);
             }

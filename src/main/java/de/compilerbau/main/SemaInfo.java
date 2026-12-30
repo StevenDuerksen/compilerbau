@@ -13,4 +13,6 @@ public class SemaInfo {
     public Map<CStmt, Scope> symbols = new IdentityHashMap<>();
 
     public Map<CExpr, Resolution> decls = new IdentityHashMap<>();
+
+    public Env globalEnv = new Env();
 }

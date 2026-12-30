@@ -1,22 +1,55 @@
 package de.compilerbau.main;
 
+import java.util.List;
+
 import de.compilerbau.main.old.parser.CExpr;
-import java.util.HashMap;
-import java.util.Map;
+import de.compilerbau.main.old.parser.CStmt;
 
 public class CInterpreterVar extends CInterpreterExpr {
 
-    protected final Map<String, Value> env = new HashMap<>();
+    public record UnitVal() implements Value {}
+
+    protected SemaInfo sema;
+    protected Env env;
+    protected Value last;
+
+    public Value interpret(List<CStmt> stmts, SemaInfo semaInfo) {
+        sema = semaInfo;
+        env = sema.globalEnv;
+        last = new UnitVal();
+
+
+
+        return last;
+    }
+
+    protected void exec(CStmt stmt) {
+        switch (stmt) {
+            case CStmt.ExprCStmt(var expr) -> {
+               last = eval(expr);
+            }
+            case CStmt.VarDeclCStmt(var _, var name, var init) -> {
+                env.define(name, init.map(this::eval).orElse(new IntVal(0)));
+            }
+            case CStmt.AssignCStmt(var target, var value) -> {
+                env.assign(target.id(), eval(value), sema.decls.get(target).depth());
+            }
+            case CStmt.BlockCStmt(var stmts) -> {
+                env = new Env(env);
+                try {
+                    stmts.forEach(this::exec);
+                } finally {
+                    env = env.parent();
+                }              
+            }  
+        }
+    }
 
     @Override
     public CInterpreter.Value eval(CExpr expr) {
         return switch (expr) {
-            case CExpr.VarCExpr(var id) -> {
-                Value v = env.get(id);
-                if (v == null) throw new RuntimeException("unbekannte Variable: " + id);
-                yield v;
-            }
-
+            case CExpr.VarCExpr(var id) -> env.get(id, sema.decls.get(expr).depth());  
+            
             default -> super.eval(expr);
         };
     }
