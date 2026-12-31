@@ -18,11 +18,11 @@ public sealed interface CExpr {
 
     record VarCExpr(String id) implements CExpr {}
 
-    record BoolLiteral(boolean value) implements CExpr{}
+    record BoolLiteral(boolean value) implements CExpr {}
 
-    record LessThanCExpr(CExpr left, CExpr right) implements CExpr{}
+    record LessThanCExpr(CExpr left, CExpr right) implements CExpr {}
 
-    record GreaterThanCExpr(CExpr left, CExpr right) implements CExpr{}
+    record GreaterThanCExpr(CExpr left, CExpr right) implements CExpr {}
 
     record EqualCExpr(CExpr left, CExpr right) implements CExpr {}
 

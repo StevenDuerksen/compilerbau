@@ -38,12 +38,7 @@ public class CAstBuilderVar extends AstBuilder {
     @Override
     public CStmt visitVarDecl(CppParser.VarDeclContext ctx) {
         String name = ctx.ID().getText();
-        CType type =
-                switch (ctx.type().getText()) {
-                    case "int" -> CType.Buildin.INT;
-                    default ->
-                            throw new RuntimeException("unexpected type: " + ctx.type().getText());
-                };
+        CType type = typeForm(ctx.type());
 
         if (ctx.eform() == null) {
             return new CStmt.VarDeclCStmt(type, name, Optional.empty());
@@ -84,5 +79,14 @@ public class CAstBuilderVar extends AstBuilder {
         }
 
         return new CStmt.AssignCStmt(target, (CExpr) tmp);
+    }
+
+    protected CType typeForm(CppParser.TypeContext ctx){
+        return switch (ctx.getText()) {
+            case "int" -> CType.Buildin.INT;
+            case "bool" -> CType.Buildin.BOOL;
+            default ->
+                throw new RuntimeException("unexpected type: " + ctx.getText());
+        };
     }
 }

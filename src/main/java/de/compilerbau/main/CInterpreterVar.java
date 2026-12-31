@@ -41,8 +41,7 @@ public class CInterpreterVar extends CInterpreterExpr {
                     env = env.parent();
                 }
             }
-            default -> throw new UnsupportedOperationException(
-                "Unbekanntes Statement: " + stmt);
+            default -> throw new UnsupportedOperationException("Unbekanntes Statement: " + stmt);
         }
     }
 
