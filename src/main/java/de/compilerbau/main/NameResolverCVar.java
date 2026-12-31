@@ -38,6 +38,8 @@ public class NameResolverCVar {
             case CStmt.ExprCStmt(var expr) -> {
                 resolve(expr);
             }
+            default -> throw new UnsupportedOperationException(
+                "Unbekanntes Statement: " + stmt);
         }
     }
 
@@ -74,6 +76,8 @@ public class NameResolverCVar {
                 var res = scope.resolve(e.id());
                 sema.decls.put(e, res);
             }
+            default -> throw new UnsupportedOperationException(
+                "Unbekannte Expression" + expr);
         }
     }
 }

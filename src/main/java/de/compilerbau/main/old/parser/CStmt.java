@@ -11,4 +11,15 @@ public sealed interface CStmt {
     record BlockCStmt(List<CStmt> stmts) implements CStmt {}
 
     record AssignCStmt(CExpr.VarCExpr target, CExpr value) implements CStmt {}
+
+    record IfCStmt(
+        CExpr condition,
+        BlockCStmt thenBranch,
+        BlockCStmt elseBranch
+    ) implements CStmt {}
+
+    record WhileCStmt(
+        CExpr condition,
+        BlockCStmt body
+    ) implements CStmt {}
 }
