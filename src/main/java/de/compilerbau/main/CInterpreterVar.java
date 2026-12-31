@@ -2,6 +2,8 @@ package de.compilerbau.main;
 
 import de.compilerbau.main.old.parser.CExpr;
 import de.compilerbau.main.old.parser.CStmt;
+import de.compilerbau.main.old.parser.CType;
+
 import java.util.List;
 
 public class CInterpreterVar extends CInterpreterExpr {
@@ -27,8 +29,8 @@ public class CInterpreterVar extends CInterpreterExpr {
             case CStmt.ExprCStmt(var expr) -> {
                 last = eval(expr);
             }
-            case CStmt.VarDeclCStmt(var _, var name, var init) -> {
-                env.define(name, init.map(this::eval).orElse(new IntVal(0)));
+            case CStmt.VarDeclCStmt(var type, var name, var init) -> {
+                env.define(name, init.map(this::eval).orElse(defaultFor(type)));
             }
             case CStmt.AssignCStmt(var target, var value) -> {
                 env.assign(target.id(), eval(value), sema.decls.get(target).depth());
@@ -52,5 +54,13 @@ public class CInterpreterVar extends CInterpreterExpr {
 
             default -> super.eval(expr);
         };
+    }
+
+    protected CInterpreter.Value defaultFor(CType type){
+        if(type == CType.Buildin.INT){
+            return new IntVal(0);
+        }
+
+        throw new UnsupportedOperationException("Unkown Type" + type.name());
     }
 }
