@@ -64,3 +64,4 @@ ID      : [a-z][a-zA-Z0-9]* ;
 // Lexer
 WS    : [ \t\r\n]+ -> skip ;
 LINE_COMMENT : '//' ~[\r\n]* -> skip ;
+ERROR_CHAR : . ;

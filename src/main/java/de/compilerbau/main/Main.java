@@ -12,7 +12,7 @@ public class Main {
     static void main(String... args) {
 
         while (true) {
-            String input = IO.readln("cvar?> ");
+            String input = IO.readln("cif?> ");
 
             if (input == null || input.equals("exit")) break;
 
@@ -24,7 +24,7 @@ public class Main {
 
                 // 2. Parser
                 CppParser parser = new CppParser(tokens);
-                var tree = parser.cvar();
+                var tree = parser.cif();
 
                 if (parser.getNumberOfSyntaxErrors() > 0) {
                     IO.println("Syntaxfehler");
@@ -32,16 +32,19 @@ public class Main {
                 }
 
                 // 3. AST-Builder
-                CAstBuilderVar builder = new CAstBuilderVar();
-                List<CStmt> ast = builder.visitCvar(tree);
+                CAstBuilderIf builder = new CAstBuilderIf();
+                List<CStmt> ast = builder.visitCif(tree);
 
                 // 4. Nameresolver
                 SemaInfo sema = new SemaInfo();
-                NameResolverCVar resolver = new NameResolverCVar();
+                NameResolverCIf resolver = new NameResolverCIf();
                 resolver.resolve(ast, sema);
 
-                // 5. Interpreter
-                CInterpreterVar interpreter = new CInterpreterVar();
+                // 5. TypeChecker
+                new TypeCheckerCIf().check(ast, sema);
+
+                // 6. Interpreter
+                CInterpreterIf interpreter = new CInterpreterIf();
                 CInterpreter.Value result = interpreter.interpret(ast, sema);
 
                 IO.println(result);
