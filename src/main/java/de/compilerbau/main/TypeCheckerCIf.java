@@ -1,17 +1,16 @@
 package de.compilerbau.main;
 
-import java.util.List;
+import static de.compilerbau.main.old.parser.CType.Buildin.BOOL;
+import static de.compilerbau.main.old.parser.CType.Buildin.INT;
 
 import de.compilerbau.main.old.parser.CExpr;
 import de.compilerbau.main.old.parser.CStmt;
 import de.compilerbau.main.old.parser.CType;
-import static de.compilerbau.main.old.parser.CType.Buildin.BOOL;
-import static de.compilerbau.main.old.parser.CType.Buildin.INT;
-
+import java.util.List;
 
 public class TypeCheckerCIf {
     protected SemaInfo sema;
-    
+
     public SemaInfo check(List<CStmt> stmts, SemaInfo semaInfo) {
         sema = semaInfo;
 
@@ -23,7 +22,8 @@ public class TypeCheckerCIf {
     public void check(CStmt stmt) {
         switch (stmt) {
             case CStmt.ExprCStmt(var expr) -> check(expr);
-            case CStmt.VarDeclCStmt(var type, var _, var init) -> init.ifPresent(e -> expect(type, e));
+            case CStmt.VarDeclCStmt(var type, var _, var init) ->
+                    init.ifPresent(e -> expect(type, e));
             case CStmt.AssignCStmt(var target, var value) -> expect(check(target), value);
             case CStmt.BlockCStmt(var stmts) -> stmts.forEach(this::check);
             case CStmt.IfCStmt(var condition, var thenBranch, var elseBranch) -> {
@@ -40,61 +40,62 @@ public class TypeCheckerCIf {
     }
 
     protected CType check(CExpr expr) {
-        CType type = switch (expr) {
-            case CExpr.CIntLiteral _ -> INT;
-            case CExpr.BoolLiteral _ -> BOOL;
-            case CExpr.VarCExpr e -> ((CStmt.VarDeclCStmt) sema.decls.get(e).decl()).type();
+        CType type =
+                switch (expr) {
+                    case CExpr.CIntLiteral _ -> INT;
+                    case CExpr.BoolLiteral _ -> BOOL;
+                    case CExpr.VarCExpr e -> ((CStmt.VarDeclCStmt) sema.decls.get(e).decl()).type();
 
-            case CExpr.AddCExpr(var l, var r) -> {
-                expect(INT, l);
-                expect(INT, r);
-                yield INT;
-            }
+                    case CExpr.AddCExpr(var l, var r) -> {
+                        expect(INT, l);
+                        expect(INT, r);
+                        yield INT;
+                    }
 
-            case CExpr.SubCExpr(var l, var r) -> {
-                expect(INT, l);
-                expect(INT, r);
-                yield INT;
-            }
+                    case CExpr.SubCExpr(var l, var r) -> {
+                        expect(INT, l);
+                        expect(INT, r);
+                        yield INT;
+                    }
 
-            case CExpr.MulCExpr(var l, var r) -> {
-                expect(INT, l);
-                expect(INT, r);
-                yield INT;
-            }
+                    case CExpr.MulCExpr(var l, var r) -> {
+                        expect(INT, l);
+                        expect(INT, r);
+                        yield INT;
+                    }
 
-            case CExpr.DivCExpr(var l, var r) -> {
-                expect(INT, l);
-                expect(INT, r);
-                yield INT;
-            }
+                    case CExpr.DivCExpr(var l, var r) -> {
+                        expect(INT, l);
+                        expect(INT, r);
+                        yield INT;
+                    }
 
-            case CExpr.NegCExpr(var e) -> expect(INT, e);
+                    case CExpr.NegCExpr(var e) -> expect(INT, e);
 
-            case CExpr.PosCExpr(var e) -> expect(INT, e);
+                    case CExpr.PosCExpr(var e) -> expect(INT, e);
 
-            case CExpr.LessThanCExpr(var l, var r) -> {
-                expect(INT, l);
-                expect(INT, r);
-                yield BOOL;
-            }
+                    case CExpr.LessThanCExpr(var l, var r) -> {
+                        expect(INT, l);
+                        expect(INT, r);
+                        yield BOOL;
+                    }
 
-            case CExpr.GreaterThanCExpr(var l, var r) -> {
-                expect(INT, l);
-                expect(INT, r);
-                yield BOOL;
-            }
+                    case CExpr.GreaterThanCExpr(var l, var r) -> {
+                        expect(INT, l);
+                        expect(INT, r);
+                        yield BOOL;
+                    }
 
-            case CExpr.EqualCExpr(var l, var r) -> {
-                expect(check(l), r);
-                yield BOOL;
-            }
+                    case CExpr.EqualCExpr(var l, var r) -> {
+                        expect(check(l), r);
+                        yield BOOL;
+                    }
 
-            case CExpr.NotEqualCExpr(var l, var r) -> {
-                expect(check(l), r);
-                yield BOOL;
-            }
-        };
+                    case CExpr.NotEqualCExpr(var l, var r) -> {
+                        expect(check(l), r);
+                        yield BOOL;
+                    }
+                };
         sema.types.put(expr, type);
         return type;
     }

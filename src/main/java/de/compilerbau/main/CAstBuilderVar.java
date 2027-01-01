@@ -81,12 +81,11 @@ public class CAstBuilderVar extends AstBuilder {
         return new CStmt.AssignCStmt(target, (CExpr) tmp);
     }
 
-    protected CType typeForm(CppParser.TypeContext ctx){
+    protected CType typeForm(CppParser.TypeContext ctx) {
         return switch (ctx.getText()) {
             case "int" -> CType.Buildin.INT;
             case "bool" -> CType.Buildin.BOOL;
-            default ->
-                throw new RuntimeException("unexpected type: " + ctx.getText());
+            default -> throw new RuntimeException("unexpected type: " + ctx.getText());
         };
     }
 }

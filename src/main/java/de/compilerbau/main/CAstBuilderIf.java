@@ -4,7 +4,6 @@ import de.compilerbau.antlr.cpp.CppParser;
 import de.compilerbau.main.old.parser.CExpr;
 import de.compilerbau.main.old.parser.CStmt;
 import de.compilerbau.main.old.parser.CType;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -64,14 +63,18 @@ public class CAstBuilderIf extends CAstBuilderVar {
     public CExpr visitRelExpr(CppParser.RelExprContext ctx) {
         CExpr l = (CExpr) visit(ctx.eform(0));
         CExpr r = (CExpr) visit(ctx.eform(1));
-        return ctx.op.getText().equals("<") ? new CExpr.LessThanCExpr(l, r) : new CExpr.GreaterThanCExpr(l, r);
+        return ctx.op.getText().equals("<")
+                ? new CExpr.LessThanCExpr(l, r)
+                : new CExpr.GreaterThanCExpr(l, r);
     }
 
     @Override
     public CExpr visitEqualityExpr(CppParser.EqualityExprContext ctx) {
         CExpr l = (CExpr) visit(ctx.eform(0));
         CExpr r = (CExpr) visit(ctx.eform(1));
-        return ctx.op.getText().equals("==") ? new CExpr.EqualCExpr(l, r) : new CExpr.NotEqualCExpr(l, r);
+        return ctx.op.getText().equals("==")
+                ? new CExpr.EqualCExpr(l, r)
+                : new CExpr.NotEqualCExpr(l, r);
     }
 
     private List<CStmt> statements(List<CppParser.StmtContext> contexts) {

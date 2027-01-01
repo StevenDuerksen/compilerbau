@@ -1,11 +1,10 @@
 package de.compilerbau.main;
 
-import java.util.IdentityHashMap;
-import java.util.Map;
-
 import de.compilerbau.main.old.parser.CExpr;
 import de.compilerbau.main.old.parser.CStmt;
 import de.compilerbau.main.old.parser.CType;
+import java.util.IdentityHashMap;
+import java.util.Map;
 
 public class SemaInfo {
 

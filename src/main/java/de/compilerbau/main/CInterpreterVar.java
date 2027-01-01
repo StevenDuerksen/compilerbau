@@ -3,7 +3,6 @@ package de.compilerbau.main;
 import de.compilerbau.main.old.parser.CExpr;
 import de.compilerbau.main.old.parser.CStmt;
 import de.compilerbau.main.old.parser.CType;
-
 import java.util.List;
 
 public class CInterpreterVar extends CInterpreterExpr {
@@ -56,8 +55,8 @@ public class CInterpreterVar extends CInterpreterExpr {
         };
     }
 
-    protected CInterpreter.Value defaultFor(CType type){
-        if(type == CType.Buildin.INT){
+    protected CInterpreter.Value defaultFor(CType type) {
+        if (type == CType.Buildin.INT) {
             return new IntVal(0);
         }
 
